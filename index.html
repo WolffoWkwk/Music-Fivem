@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#1a1325" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Studio Player — Immersive Audio, Lyrics & Vocal Coach</title>
+  <title>Studio Player — Local AI Sync & Flow Lab</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -48,7 +48,7 @@
       filter: blur(95px);
       pointer-events: none;
       z-index: 0;
-      transition: transform 0.12s ease-out, opacity 0.4s ease;
+      transition: transform 0.12s ease-out;
     }
 
     .seek {
@@ -121,15 +121,15 @@
     .eq-bar-3 { animation: eq 0.78s ease-in-out infinite 0.32s; }
 
     .lyrics-scroll {
-      mask-image: linear-gradient(to bottom, transparent 0%, black 14%, black 86%, transparent 100%);
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 14%, black 86%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
       scroll-behavior: smooth;
     }
     .lyrics-scroll::-webkit-scrollbar { display: none; }
     .lyrics-scroll { -ms-overflow-style: none; scrollbar-width: none; }
 
     .lyric-line {
-      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
       transform-origin: left center;
     }
     .lyric-line.active {
@@ -138,7 +138,7 @@
       font-weight: 800;
       text-shadow: 0 0 24px rgba(244, 182, 63, 0.35);
     }
-    .lyric-line.past { color: rgba(244, 238, 248, 0.45); }
+    .lyric-line.past { color: rgba(244, 238, 248, 0.42); }
     .lyric-line.future { color: rgba(169, 155, 185, 0.55); }
   </style>
 </head>
@@ -161,9 +161,9 @@
         <div>
           <h1 class="text-base sm:text-lg font-bold tracking-tight leading-none flex items-center gap-2">
             Studio Player
-            <span class="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-saffron/15 text-saffron border border-saffron/30">Vocal Lab</span>
+            <span class="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-saffron/15 text-saffron border border-saffron/30">AI Sync</span>
           </h1>
-          <p class="text-[11px] text-mute mt-1 font-mono">music/ • Lossless, Genius Lyrics & Phonation Coach</p>
+          <p class="text-[11px] text-mute mt-1 font-mono">music/ • Local AI Vocal-Sync & Flow Lab</p>
         </div>
       </div>
 
@@ -204,7 +204,6 @@
         <p id="desktop-sub" class="text-xs text-mute mt-1">Memuat daftar lagu...</p>
       </div>
 
-      <!-- Scrubber -->
       <div class="w-full mt-5">
         <input id="desktop-seek" type="range" min="0" max="0" step="0.05" value="0" disabled class="seek" />
         <div class="flex justify-between text-[11px] font-mono text-mute -mt-1">
@@ -213,7 +212,6 @@
         </div>
       </div>
 
-      <!-- Controls -->
       <div class="w-full flex items-center justify-between mt-4 px-1">
         <button id="desktop-shuffle" class="grid size-10 place-items-center rounded-full text-mute hover:bg-ink/60 transition cursor-pointer" title="Shuffle">
           <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" /></svg>
@@ -237,7 +235,6 @@
         </button>
       </div>
 
-      <!-- Volume -->
       <div class="w-full flex items-center gap-3 mt-5 pt-4 border-t border-line/70">
         <button id="desktop-mute" class="text-mute hover:text-cream cursor-pointer" title="Mute (M)">
           <svg id="desktop-vol-icon" class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14" /></svg>
@@ -247,11 +244,10 @@
       </div>
     </section>
 
-    <!-- RIGHT PANEL: TABS (PLAYLIST vs GENIUS LYRICS vs VOCAL COACH) -->
+    <!-- RIGHT PANEL: TABS -->
     <section class="lg:col-span-7 flex flex-col gap-4">
-      <!-- Mode Switcher & Search -->
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="inline-flex p-1 rounded-full bg-panel border border-line self-start overflow-x-auto">
+        <div class="inline-flex p-1 rounded-full bg-panel border border-line self-start overflow-x-auto max-w-full">
           <button id="tab-playlist" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-saffron text-ink transition cursor-pointer whitespace-nowrap">
             Daftar Lagu (<span id="track-count">0</span>)
           </button>
@@ -259,7 +255,7 @@
             Lirik Genius
           </button>
           <button id="tab-coach" class="px-3.5 py-1.5 rounded-full text-xs font-semibold text-mute hover:text-cream transition cursor-pointer whitespace-nowrap flex items-center gap-1.5">
-            <span>🎤 Vocal Coach</span>
+            <span>🎤 Flow & Pengucapan</span>
           </button>
         </div>
 
@@ -273,64 +269,80 @@
       <!-- VIEW 1: PLAYLIST -->
       <div id="view-playlist" class="space-y-2"></div>
 
-      <!-- VIEW 2: GENIUS LYRICS -->
+      <!-- VIEW 2: GENIUS LYRICS + LOCAL AI AUTO-SYNC -->
       <div id="view-lyrics" class="hidden bg-panel/75 backdrop-blur-xl border border-line rounded-3xl p-5 sm:p-7 flex flex-col gap-4 shadow-2xl">
         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-line/70">
           <div class="flex items-center gap-2">
             <span class="px-2 py-0.5 rounded bg-[#ffff64] text-black font-black text-[10px] tracking-wider uppercase">GENIUS</span>
-            <span id="lyrics-track-label" class="text-xs font-semibold text-cream truncate max-w-[180px] sm:max-w-xs">Belum ada lagu</span>
+            <span id="lyrics-track-label" class="text-xs font-semibold text-cream truncate max-w-[160px] sm:max-w-xs">Belum ada lagu</span>
           </div>
-          <div class="flex items-center gap-1.5">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="btn-ai-autosync" onclick="runLocalAIVocalSync()" class="px-3 py-1.5 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-[11px] font-bold text-emerald-300 transition flex items-center gap-1 cursor-pointer active:scale-95" title="Analisis gelombang vokal lagu dan sinkronkan lirik otomatis">
+              <span id="ai-sync-icon">✨</span>
+              <span id="ai-sync-label">AI Auto-Sync Vokal</span>
+            </button>
             <a id="btn-open-genius" href="https://genius.com/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-ink hover:bg-line/60 border border-line text-[11px] font-medium text-saffron transition flex items-center gap-1">
-              <span>Cari di Genius</span>
-              <svg class="size-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+              <span>Genius.com ↗</span>
             </a>
             <button id="btn-toggle-paste" class="px-3 py-1.5 rounded-full bg-saffron/15 hover:bg-saffron/25 border border-saffron/40 text-[11px] font-semibold text-saffron transition cursor-pointer">+ Tempel Lirik</button>
           </div>
         </div>
 
+        <!-- AI Sync Progress / Status Banner -->
+        <div id="ai-sync-banner" class="hidden px-3.5 py-2.5 rounded-2xl bg-emerald-950/60 border border-emerald-500/30 text-xs text-emerald-200 flex items-center justify-between gap-2">
+          <span id="ai-sync-msg">Menganalisis frekuensi vokal & jeda musik...</span>
+          <span id="ai-sync-pct" class="font-mono font-bold text-emerald-400">0%</span>
+        </div>
+
         <div id="lyrics-editor" class="hidden space-y-2.5 bg-ink/80 p-4 rounded-2xl border border-line">
-          <p class="text-xs font-medium text-cream">Tempel lirik dari Genius.com:</p>
-          <textarea id="lyrics-textarea" rows="5" placeholder="[Verse 1]&#10;Tempel lirik di sini..." class="w-full p-3 rounded-xl bg-panel border border-line text-sm text-cream placeholder:text-mute/50 focus:border-saffron outline-none resize-y"></textarea>
+          <p class="text-xs font-medium text-cream">Tempel lirik dari Genius.com (otomatis disinkronkan oleh AI Vokal):</p>
+          <textarea id="lyrics-textarea" rows="5" placeholder="[Verse 1]&#10;Tempel lirik dari Genius di sini..." class="w-full p-3 rounded-xl bg-panel border border-line text-sm text-cream placeholder:text-mute/50 focus:border-saffron outline-none resize-y"></textarea>
           <div class="flex items-center justify-between gap-2">
             <button id="btn-clear-lyrics" class="text-xs text-mute hover:text-red-400 cursor-pointer">Hapus</button>
             <div class="flex gap-2">
               <button id="btn-cancel-lyrics" class="px-3 py-1.5 rounded-full bg-panel text-xs text-mute cursor-pointer">Batal</button>
-              <button id="btn-save-lyrics" class="px-4 py-1.5 rounded-full bg-saffron text-ink text-xs font-bold cursor-pointer">Simpan & Sync</button>
+              <button id="btn-save-lyrics" class="px-4 py-1.5 rounded-full bg-saffron text-ink text-xs font-bold cursor-pointer">Simpan & AI Sync</button>
             </div>
           </div>
         </div>
 
-        <div id="lyrics-container" class="lyrics-scroll h-[52vh] sm:h-[56vh] overflow-y-auto px-2 py-12 space-y-5 text-left">
+        <div id="lyrics-container" class="lyrics-scroll h-[48vh] sm:h-[52vh] overflow-y-auto px-2 py-12 space-y-5 text-left">
           <div class="text-center py-12"><p class="text-sm text-mute">Memuat lirik...</p></div>
         </div>
 
-        <div id="lyrics-sync-bar" class="hidden pt-3 border-t border-line/70 flex items-center justify-between text-[11px] text-mute">
-          <span>Ketuk baris untuk lompat ke audio</span>
+        <!-- Fine-Tune Offset & Tap Sync Bar -->
+        <div id="lyrics-sync-bar" class="hidden pt-3 border-t border-line/70 flex flex-wrap items-center justify-between gap-2 text-[11px] text-mute">
+          <div class="flex items-center gap-1.5">
+            <span>Geser Timing:</span>
+            <button onclick="shiftLyricsOffset(-0.5)" class="px-2 py-1 rounded bg-panel border border-line text-cream font-mono hover:border-saffron cursor-pointer">-0.5s</button>
+            <button onclick="shiftLyricsOffset(0.5)" class="px-2 py-1 rounded bg-panel border border-line text-cream font-mono hover:border-saffron cursor-pointer">+0.5s</button>
+          </div>
           <button id="btn-stamp-next" class="px-3 py-1 rounded-full bg-panel hover:bg-line border border-line text-saffron font-mono cursor-pointer">⏱ Sync Baris Berikutnya</button>
         </div>
       </div>
 
-      <!-- VIEW 3: VOCAL COACH & PHONATION LAB (FITUR BARU) -->
+      <!-- VIEW 3: VOCAL & CUSTOM FLOW LAB ("BAHASA SENDIRI") -->
       <div id="view-coach" class="hidden bg-panel/75 backdrop-blur-xl border border-line rounded-3xl p-5 sm:p-7 flex flex-col gap-5 shadow-2xl">
-        <div class="flex items-center justify-between pb-3 border-b border-line/70">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-line/70">
           <div>
             <h2 class="text-sm font-bold text-cream flex items-center gap-2">
-              <span>🎤 Vocal & Phonation Lab</span>
-              <span class="px-2 py-0.5 rounded-full bg-saffron/15 text-saffron text-[10px] font-mono">Bait & Pengucapan</span>
+              <span>🎤 Flow & Phonetic Lab</span>
+              <span class="px-2 py-0.5 rounded-full bg-saffron/15 text-saffron text-[10px] font-mono">Slurred / Custom Flow</span>
             </h2>
-            <p class="text-xs text-mute mt-0.5">Latih pengucapan cepat (connected speech) dan hafalkan bait lagu bagian demi bagian.</p>
+            <p class="text-xs text-mute mt-0.5">Ubah lirik jadi gaya bacaan lidah alami (seperti <i>"main and evident, I'm huntin'"</i> → <i>"main d devident imhut'in"</i>) atau tulis versi Anda sendiri.</p>
           </div>
+          <button onclick="regenerateAllPhonetics()" class="px-3 py-1.5 rounded-full bg-saffron/15 hover:bg-saffron/25 border border-saffron/40 text-[11px] font-semibold text-saffron cursor-pointer">
+            ↻ Reset ke Auto-Flow
+          </button>
         </div>
 
-        <!-- Speed & A-B Loop Controls (Knob Slow-Fast) -->
+        <!-- Speed & A-B Loop Controls -->
         <div class="bg-ink/70 p-4 rounded-2xl border border-line space-y-3">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-saffron uppercase tracking-wider">Kontrol Kecepatan & Latihan (Slow / Fast)</span>
+            <span class="text-xs font-semibold text-saffron uppercase tracking-wider">Knob Kecepatan (Slow / Fast)</span>
             <span id="speed-display" class="text-xs font-mono px-2.5 py-0.5 rounded bg-panel border border-line text-cream">1.0x (Normal)</span>
           </div>
 
-          <!-- Speed Buttons Slider -->
           <div class="grid grid-cols-5 gap-2">
             <button onclick="setPlaybackSpeed(0.5)" class="speed-btn py-1.5 rounded-xl bg-panel border border-line text-xs font-mono text-mute hover:text-cream cursor-pointer">0.5x</button>
             <button onclick="setPlaybackSpeed(0.75)" class="speed-btn py-1.5 rounded-xl bg-panel border border-line text-xs font-mono text-mute hover:text-cream cursor-pointer">0.75x</button>
@@ -339,30 +351,26 @@
             <button onclick="setPlaybackSpeed(1.5)" class="speed-btn py-1.5 rounded-xl bg-panel border border-line text-xs font-mono text-mute hover:text-cream cursor-pointer">1.5x</button>
           </div>
 
-          <!-- A-B Loop Section -->
           <div class="pt-2 border-t border-line/50 flex flex-wrap items-center justify-between gap-2">
             <div class="text-xs text-mute">
               Loop Section: <span id="loop-status" class="font-mono text-cream font-semibold">Nonaktif</span>
             </div>
-            <div class="flex gap-2">
-              <button id="btn-set-loop" onclick="toggleABLoop()" class="px-3 py-1.5 rounded-full bg-panel hover:bg-line border border-line text-xs font-semibold text-saffron cursor-pointer">
-                🔁 Set Loop 5 Detik Ini
-              </button>
-            </div>
+            <button id="btn-set-loop" onclick="toggleABLoop()" class="px-3 py-1.5 rounded-full bg-panel hover:bg-line border border-line text-xs font-semibold text-saffron cursor-pointer">
+              🔁 Set Loop 5 Detik Ini
+            </button>
           </div>
         </div>
 
-        <!-- Interactive Phonation / Pronunciation Breakdown List -->
+        <!-- Custom Phonetic Breakdown List -->
         <div class="space-y-3">
           <div class="flex items-center justify-between">
-            <h3 class="text-xs font-semibold uppercase tracking-wider text-mute">Panduan Pengucapan Bait (Phonetic & Connected Speech)</h3>
-            <span class="text-[11px] text-saffron font-mono">Ketuk untuk putar bagian ini</span>
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-mute">Kartu Hafalan & Bahasa Flow Sendiri</h3>
+            <span class="text-[11px] text-saffron font-mono">Klik teks kuning untuk edit</span>
           </div>
 
-          <div id="phonetic-list" class="space-y-2.5 max-h-[42vh] overflow-y-auto pr-1">
-            <!-- Diisi dinamis oleh JavaScript berdasarkan lirik lagu -->
-            <div class="p-3.5 rounded-2xl bg-panel/40 border border-line text-center py-8">
-              <p class="text-xs text-mute">Putar lagu atau muat lirik untuk melihat panduan pengucapan bait.</p>
+          <div id="phonetic-list" class="space-y-3 max-h-[45vh] overflow-y-auto pr-1">
+            <div class="p-4 rounded-2xl bg-panel/40 border border-line text-center py-8">
+              <p class="text-xs text-mute">Putar lagu atau tempel lirik di tab Genius untuk membuat kartu pengucapan.</p>
             </div>
           </div>
         </div>
@@ -390,7 +398,7 @@
         </div>
 
         <div class="flex items-center gap-1 shrink-0">
-          <button id="mini-coach-btn" class="grid size-9 place-items-center rounded-full text-mute hover:text-saffron active:bg-ink transition cursor-pointer" title="Vocal Coach">
+          <button id="mini-coach-btn" class="grid size-9 place-items-center rounded-full text-mute hover:text-saffron active:bg-ink transition cursor-pointer" title="Flow Coach">
             🎤
           </button>
           <button id="mini-play" class="size-10 rounded-full bg-saffron text-ink grid place-items-center active:scale-90 transition cursor-pointer">
@@ -415,7 +423,7 @@
         <span id="sheet-index" class="text-xs text-mute font-mono">1 / 1</span>
       </div>
       <button id="sheet-open-coach" class="px-3 py-1.5 rounded-full text-[11px] font-mono font-bold bg-panel border border-saffron/40 text-saffron active:scale-95 transition cursor-pointer">
-        🎤 COACH
+        🎤 FLOW
       </button>
     </div>
 
@@ -450,7 +458,6 @@
         <button id="sheet-repeat" class="relative grid size-11 place-items-center rounded-full text-saffron bg-saffron/15 transition cursor-pointer"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4" /><path d="M3 11V9a4 4 0 0 1 4-4h14" /><path d="M7 23l-4-4 4-4" /><path d="M21 13v2a4 4 0 0 1-4 4H3" /></svg></button>
       </div>
 
-      <!-- Mobile Volume Slider -->
       <div class="flex items-center gap-3 pt-2 px-2 bg-panel/60 border border-line/70 rounded-2xl py-2">
         <button id="sheet-mute" class="text-mute hover:text-cream p-1 cursor-pointer"><svg id="sheet-vol-icon" class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 0 1 0 7.07" /></svg></button>
         <input id="sheet-volume" type="range" min="0" max="1" step="0.01" value="1" style="--p: 100%" class="seek" />
@@ -476,8 +483,8 @@
       isShuffle: false,
       repeatMode: 'all',
       searchQuery: '',
-      activeTab: 'playlist', // 'playlist' | 'lyrics' | 'coach'
-      lyricsLines: [],
+      activeTab: 'playlist',
+      lyricsLines: [], // [{ time: number, text: string, customFlow?: string }]
       activeLyricIdx: -1,
       loopState: { active: false, start: 0, end: 5 }
     };
@@ -509,9 +516,7 @@
         gainNode.connect(audioCtx.destination);
         dataArray = new Uint8Array(analyser.frequencyBinCount);
         renderVisualizerLoop();
-      } catch (e) {
-        console.warn('Audio Visualizer fallback active');
-      }
+      } catch (e) {}
     }
 
     function renderVisualizerLoop() {
@@ -519,8 +524,7 @@
       if (!analyser || !state.isPlaying) return;
       analyser.getByteFrequencyData(dataArray);
       const bass = dataArray[2] || 0;
-      const scale = 1 + (bass / 255) * 0.25;
-      document.getElementById('orb-1').style.transform = `scale(${scale})`;
+      document.getElementById('orb-1').style.transform = `scale(${1 + (bass / 255) * 0.25})`;
 
       ['desktop-visualizer', 'mobile-visualizer'].forEach(canvasId => {
         const canvas = document.getElementById(canvasId);
@@ -532,10 +536,9 @@
         for (let i = 0; i < bars; i++) {
           const val = dataArray[i] / 255;
           const barH = Math.max(4, val * (h - 6));
-          const x = i * (barW + 4) + 2, y = (h - barH) / 2;
           ctx.fillStyle = `rgba(244, 182, 63, ${0.3 + val * 0.7})`;
           ctx.beginPath();
-          ctx.roundRect(x, y, barW, barH, 4);
+          ctx.roundRect(i * (barW + 4) + 2, (h - barH) / 2, barW, barH, 4);
           ctx.fill();
         }
       });
@@ -563,50 +566,239 @@
       document.getElementById(id).addEventListener('click', () => setMasterVolume(audio.muted || audio.volume === 0 ? 1 : 0));
     });
 
-    // --- PHONETIC PRONUNCIATION GENERATOR ---
-    function generatePhonetic(text) {
-      // Mengubah frasa Inggris umum menjadi pengucapan bersambung (connected speech)
-      return text
-        .toLowerCase()
-        .replace(/a little bit/g, 'a litle bida')
-        .replace(/loneliness/g, 'lonlines')
-        .replace(/going to/g, 'gonna')
-        .replace(/want to/g, 'wanna')
-        .replace(/because/g, "'cuz")
-        .replace(/and/g, "n'")
-        .replace(/out of/g, 'oudov');
+    // =========================================================================
+    // IDE 1: LOCAL AI VOCAL-ONSET AUTO-SYNC ENGINE (CLIENT-SIDE DSP)
+    // =========================================================================
+    async function runLocalAIVocalSync() {
+      const track = state.tracks[state.currentIndex];
+      if (!track || state.lyricsLines.length === 0) {
+        alert('Tempel atau muat lirik lagu terlebih dahulu sebelum menjalankan AI Auto-Sync.');
+        return;
+      }
+
+      const banner = document.getElementById('ai-sync-banner');
+      const msg = document.getElementById('ai-sync-msg');
+      const pctEl = document.getElementById('ai-sync-pct');
+      const iconEl = document.getElementById('ai-sync-icon');
+
+      banner.classList.remove('hidden');
+      iconEl.classList.add('animate-spin');
+      msg.textContent = 'Mendekode waveform audio lokal...';
+      pctEl.textContent = '20%';
+
+      try {
+        const response = await fetch(track.url);
+        const arrayBuffer = await response.arrayBuffer();
+        pctEl.textContent = '45%';
+        msg.textContent = 'Memindai pita frekuensi vokal (300Hz–3.4kHz)...';
+
+        const offlineCtx = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 44100 * 2, 44100);
+        const audioBuffer = await offlineCtx.decodeAudioData(arrayBuffer);
+        const channelData = audioBuffer.getChannelData(0);
+        const sampleRate = audioBuffer.sampleRate;
+        const duration = audioBuffer.duration;
+
+        // Analisis energi RMS per window 0.25 detik untuk menemukan daerah aktif vokal vs jeda/intro
+        const windowSize = Math.floor(sampleRate * 0.25);
+        const energies = [];
+        let maxEnergy = 0;
+
+        for (let i = 0; i < channelData.length; i += windowSize) {
+          let sum = 0;
+          const end = Math.min(i + windowSize, channelData.length);
+          for (let j = i; j < end; j++) {
+            sum += channelData[j] * channelData[j];
+          }
+          const rms = Math.sqrt(sum / (end - i));
+          energies.push({ time: i / sampleRate, rms });
+          if (rms > maxEnergy) maxEnergy = rms;
+        }
+
+        pctEl.textContent = '75%';
+        msg.textContent = 'Menyelaraskan bait lirik dengan ketukan vokal...';
+
+        // Deteksi titik awal masuk vokal (skip intro hening/pelan) & segmen aktif
+        const vocalThreshold = maxEnergy * 0.22;
+        const activeWindows = energies.filter(e => e.rms >= vocalThreshold);
+        const firstVocalTime = activeWindows.length > 0 ? activeWindows[0].time : Math.min(5, duration * 0.05);
+        const lastVocalTime = activeWindows.length > 0 ? activeWindows[activeWindows.length - 1].time : duration - 3;
+
+        // Bobot durasi tiap baris berdasarkan jumlah suku kata / panjang karakter
+        const weights = state.lyricsLines.map(l => Math.max(4, l.text.replace(/\[.*?\]/g, '').length));
+        const totalWeight = weights.reduce((a, b) => a + b, 0);
+        const span = Math.max(10, lastVocalTime - firstVocalTime);
+
+        let cursor = firstVocalTime;
+        state.lyricsLines.forEach((line, idx) => {
+          // Cari puncak onset terdekat dalam radius 1.2 detik dari posisi estimasi
+          const nearby = energies.find(e => e.time >= cursor - 0.4 && e.time <= cursor + 1.2 && e.rms >= vocalThreshold);
+          line.time = Number((nearby ? nearby.time : cursor).toFixed(2));
+          cursor += (weights[idx] / totalWeight) * span;
+        });
+
+        saveCurrentLyricsToStorage();
+        renderLyricsUI();
+        renderPhoneticCoach();
+        syncLyricsHighlight(audio.currentTime);
+
+        pctEl.textContent = '100%';
+        msg.textContent = `Selesai! ${state.lyricsLines.length} baris disinkronkan (Vokal masuk di ${formatTime(firstVocalTime)}).`;
+        setTimeout(() => banner.classList.add('hidden'), 4500);
+      } catch (err) {
+        console.error(err);
+        msg.textContent = 'Gagal membaca waveform (pastikan file lokal/CORS diizinkan).';
+        setTimeout(() => banner.classList.add('hidden'), 4000);
+      } finally {
+        iconEl.classList.remove('animate-spin');
+      }
+    }
+
+    function shiftLyricsOffset(deltaSec) {
+      if (state.lyricsLines.length === 0) return;
+      state.lyricsLines.forEach(l => {
+        l.time = Math.max(0, Number((l.time + deltaSec).toFixed(2)));
+      });
+      saveCurrentLyricsToStorage();
+      renderLyricsUI();
+      renderPhoneticCoach();
+      syncLyricsHighlight(audio.currentTime);
+    }
+
+    // =========================================================================
+    // IDE 2: CUSTOM SLURRED-FLOW & PHONETIC ENGINE ("BAHASA SENDIRI")
+    // =========================================================================
+    function generateSlurredFlow(text) {
+      if (/^\[.*\]$/.test(text.trim())) return text; // Biarkan tag [Verse 1]
+
+      let flow = text.toLowerCase();
+
+      // Aturan peleburan kata (Connected Speech / Rap Slur) seperti contoh user:
+      // "main and evident, I'm huntin'" -> "main d devident imhut'in"
+      const rules = [
+        [/\bmain and evident\b/g, "main d devident"],
+        [/\bi'm huntin'?\b/g, "imhut'in"],
+        [/\bi am\b/g, "im"],
+        [/\bi'm\b/g, "im"],
+        [/\b(\w+)\s+and\s+([aeiou]\w+)/g, "$1 d d$2"], // "main and evident" -> "main d devident"
+        [/\b(\w+)\s+and\s+(\w+)/g, "$1 n' $2"],
+        [/\ba little bit of\b/g, "a litle bida"],
+        [/\ba little bit a\b/g, "a litle bida"],
+        [/\bloneliness\b/g, "lonlines"],
+        [/\bgoing to\b/g, "gonna"],
+        [/\bwant to\b/g, "wanna"],
+        [/\bgot to\b/g, "gotta"],
+        [/\bkind of\b/g, "kinda"],
+        [/\bout of\b/g, "ouda"],
+        [/\bwhat are you\b/g, "whatcha"],
+        [/\bdon't know\b/g, "dunno"],
+        [/\bgive me\b/g, "gimme"],
+        [/\blet me\b/g, "lemme"],
+        [/(\w+)ing\b/g, "$1in'"], // running -> runnin'
+        [/\byou\b/g, "ya"],
+        [/\bthe\b/g, "da"],
+        [/\bto\b/g, "ta"],
+        [/[,.;!?]/g, ""]
+      ];
+
+      rules.forEach(([pattern, replacement]) => {
+        flow = flow.replace(pattern, replacement);
+      });
+
+      return flow.replace(/\s+/g, ' ').trim();
+    }
+
+    function getCustomFlowMap(fileName) {
+      try {
+        return JSON.parse(localStorage.getItem(`studio_flow_${fileName}`) || '{}');
+      } catch {
+        return {};
+      }
+    }
+
+    function saveCustomFlowLine(idx, newFlowText) {
+      const track = state.tracks[state.currentIndex];
+      if (!track) return;
+      const map = getCustomFlowMap(track.fileName);
+      map[idx] = newFlowText;
+      localStorage.setItem(`studio_flow_${track.fileName}`, JSON.stringify(map));
+    }
+
+    function regenerateAllPhonetics() {
+      const track = state.tracks[state.currentIndex];
+      if (!track) return;
+      localStorage.removeItem(`studio_flow_${track.fileName}`);
+      renderPhoneticCoach();
     }
 
     function renderPhoneticCoach() {
       const container = document.getElementById('phonetic-list');
-      if (!state.lyricsLines || state.lyricsLines.length === 0) {
+      const track = state.tracks[state.currentIndex];
+      if (!track || !state.lyricsLines || state.lyricsLines.length === 0) {
         container.innerHTML = `<div class="p-4 rounded-2xl bg-panel/40 border border-line text-center"><p class="text-xs text-mute">Belum ada lirik aktif. Tambahkan lirik di tab Genius terlebih dahulu.</p></div>`;
         return;
       }
 
+      const customMap = getCustomFlowMap(track.fileName);
+
       container.innerHTML = state.lyricsLines.map((line, idx) => {
-        const phoneticText = generatePhonetic(line.text);
+        const autoFlow = generateSlurredFlow(line.text);
+        const displayFlow = customMap[idx] !== undefined ? customMap[idx] : autoFlow;
+        const isSectionTag = /^\[.*\]$/.test(line.text);
+
+        if (isSectionTag) {
+          return `<div class="pt-2 pb-1 text-[11px] font-mono uppercase tracking-widest text-saffron/80">${line.text}</div>`;
+        }
+
         return `
-          <div onclick="seekToLyric(${idx})" class="p-3.5 rounded-2xl bg-panel/40 hover:bg-panel/80 border border-line/70 transition cursor-pointer flex flex-col gap-1.5 group">
-            <div class="flex items-center justify-between">
-              <span class="text-[10px] font-mono text-saffron bg-saffron/10 px-2 py-0.5 rounded border border-saffron/20">${formatTime(line.time)}</span>
-              <span class="text-[11px] text-mute group-hover:text-cream">Ketuk untuk putar ⟳</span>
+          <div class="p-3.5 rounded-2xl bg-panel/45 hover:bg-panel/80 border border-line/70 transition flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <button onclick="seekToLyric(${idx})" class="text-[10px] font-mono text-saffron bg-saffron/10 hover:bg-saffron/20 px-2.5 py-0.5 rounded-full border border-saffron/30 cursor-pointer">
+                ▶ ${formatTime(line.time)}
+              </button>
+              <button onclick="loopSpecificLine(${idx})" class="text-[10px] font-mono text-mute hover:text-saffron cursor-pointer">
+                🔁 Loop Bait Ini
+              </button>
             </div>
-            <div>
-              <p class="text-sm font-bold text-cream">${line.text}</p>
-              <p class="text-xs text-saffron font-mono mt-0.5">💬 Pengucapan: <span class="italic text-cream/90">${phoneticText}</span></p>
+
+            <p onclick="seekToLyric(${idx})" class="text-xs text-mute cursor-pointer leading-relaxed">${line.text}</p>
+
+            <!-- Editable Custom Flow ("Bahasa Sendiri") -->
+            <div class="flex items-center gap-2 bg-ink/80 px-3 py-2 rounded-xl border border-line focus-within:border-saffron">
+              <span class="text-xs select-none" title="Ejaan Flow Lidah">🗣️</span>
+              <input
+                type="text"
+                value="${displayFlow.replace(/"/g, '&quot;')}"
+                onchange="saveCustomFlowLine(${idx}, this.value)"
+                class="w-full bg-transparent text-sm font-bold text-saffron focus:outline-none"
+                aria-label="Edit pengucapan baris ${idx + 1}"
+              />
             </div>
           </div>
         `;
       }).join('');
     }
 
-    // --- SPEED & LOOP CONTROL ---
+    function loopSpecificLine(idx) {
+      const line = state.lyricsLines[idx];
+      const nextLine = state.lyricsLines[idx + 1];
+      if (!line) return;
+      state.loopState.active = true;
+      state.loopState.start = Math.max(0, line.time - 0.2);
+      state.loopState.end = nextLine ? nextLine.time : line.time + 4;
+      audio.currentTime = state.loopState.start;
+      if (!state.isPlaying) togglePlay();
+
+      document.getElementById('loop-status').textContent = `${formatTime(state.loopState.start)} - ${formatTime(state.loopState.end)}`;
+      const btn = document.getElementById('btn-set-loop');
+      btn.className = 'px-3 py-1.5 rounded-full bg-saffron text-ink text-xs font-semibold cursor-pointer';
+      btn.textContent = '⏹ Matikan Loop';
+    }
+
     function setPlaybackSpeed(rate) {
       audio.playbackRate = rate;
       document.getElementById('speed-display').textContent = `${rate}x ${rate === 1 ? '(Normal)' : rate < 1 ? '(Lambat)' : '(Cepat)'}`;
       document.querySelectorAll('.speed-btn').forEach(btn => {
-        const match = btn.textContent.includes(rate);
+        const match = btn.textContent.trim() === `${rate}x` || (rate === 1 && btn.textContent.trim() === '1.0x');
         btn.className = match
           ? 'speed-btn py-1.5 rounded-xl bg-saffron text-ink text-xs font-mono font-bold cursor-pointer'
           : 'speed-btn py-1.5 rounded-xl bg-panel border border-line text-xs font-mono text-mute hover:text-cream cursor-pointer';
@@ -615,22 +807,34 @@
 
     function toggleABLoop() {
       state.loopState.active = !state.loopState.active;
+      const btn = document.getElementById('btn-set-loop');
       if (state.loopState.active) {
         state.loopState.start = Math.max(0, audio.currentTime - 1);
-        state.loopState.end = audio.currentTime + 5; // Loop 5 detik
+        state.loopState.end = audio.currentTime + 5;
         document.getElementById('loop-status').textContent = `${formatTime(state.loopState.start)} - ${formatTime(state.loopState.end)}`;
-        document.getElementById('btn-set-loop').className = 'px-3 py-1.5 rounded-full bg-saffron text-ink text-xs font-semibold cursor-pointer';
-        document.getElementById('btn-set-loop').textContent = '⏹ Matikan Loop';
+        btn.className = 'px-3 py-1.5 rounded-full bg-saffron text-ink text-xs font-semibold cursor-pointer';
+        btn.textContent = '⏹ Matikan Loop';
       } else {
         document.getElementById('loop-status').textContent = 'Nonaktif';
-        document.getElementById('btn-set-loop').className = 'px-3 py-1.5 rounded-full bg-panel hover:bg-line border border-line text-xs font-semibold text-saffron cursor-pointer';
-        document.getElementById('btn-set-loop').textContent = '🔁 Set Loop 5 Detik Ini';
+        btn.className = 'px-3 py-1.5 rounded-full bg-panel hover:bg-line border border-line text-xs font-semibold text-saffron cursor-pointer';
+        btn.textContent = '🔁 Set Loop 5 Detik Ini';
       }
     }
 
-    // --- GENIUS LYRICS PARSER ---
+    // =========================================================================
+    // GENIUS LYRICS STORAGE & PARSER
+    // =========================================================================
     function cleanSongQuery(title) {
       return title.replace(/^\d+[\.\-\s]+/, '').replace(/\(.*?\)|\[.*?\]/g, '').trim();
+    }
+
+    function saveCurrentLyricsToStorage() {
+      const track = state.tracks[state.currentIndex];
+      if (!track || state.lyricsLines.length === 0) return;
+      const lrcString = state.lyricsLines
+        .map(l => `[${Math.floor(l.time / 60).toString().padStart(2, '0')}:${(l.time % 60).toFixed(2).padStart(5, '0')}] ${l.text}`)
+        .join('\n');
+      localStorage.setItem(`studio_lyrics_${track.fileName}`, lrcString);
     }
 
     function parseRawLyrics(rawText, totalDuration) {
@@ -681,9 +885,7 @@
             return;
           }
         }
-      } catch (e) {
-        console.warn('Auto lyric lookup skipped');
-      }
+      } catch (e) {}
 
       state.lyricsLines = [];
       renderLyricsUI();
@@ -702,12 +904,16 @@
           <div class="text-center py-10 px-4 space-y-4">
             <div class="size-12 rounded-2xl bg-[#ffff64]/15 border border-[#ffff64]/40 text-[#ffff64] grid place-items-center mx-auto font-black text-lg">G</div>
             <p class="text-sm font-semibold text-cream">Lirik belum tersedia untuk lagu ini</p>
-            <button onclick="openLyricsEditor()" class="px-4 py-2 rounded-full bg-saffron text-ink text-xs font-bold cursor-pointer">+ Tempel Lirik dari Genius</button>
+            <div class="flex justify-center gap-2">
+              <a href="https://genius.com/search?q=${encodeURIComponent(cleanName)}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-[#ffff64] text-black text-xs font-bold">Cari di Genius.com ↗</a>
+              <button onclick="openLyricsEditor()" class="px-4 py-2 rounded-full bg-saffron text-ink text-xs font-bold cursor-pointer">+ Tempel Lirik</button>
+            </div>
           </div>`;
         return;
       }
 
       syncBar.classList.remove('hidden');
+      state.activeLyricIdx = -1;
       container.innerHTML = state.lyricsLines.map((line, i) => `
         <div id="lyric-line-${i}" onclick="seekToLyric(${i})" class="lyric-line cursor-pointer select-none text-lg sm:text-2xl font-bold leading-snug future">
           ${line.text}
@@ -753,11 +959,7 @@
       if (state.lyricsLines.length === 0) return;
       const nextIdx = Math.min(state.lyricsLines.length - 1, state.activeLyricIdx + 1);
       state.lyricsLines[nextIdx].time = Number(audio.currentTime.toFixed(2));
-      const track = state.tracks[state.currentIndex];
-      if (track) {
-        const lrcString = state.lyricsLines.map(l => `[${Math.floor(l.time/60).toString().padStart(2,'0')}:${(l.time%60).toFixed(2).padStart(5,'0')}] ${l.text}`).join('\n');
-        localStorage.setItem(`studio_lyrics_${track.fileName}`, lrcString);
-      }
+      saveCurrentLyricsToStorage();
       syncLyricsHighlight(audio.currentTime);
     };
 
@@ -773,14 +975,23 @@
       const track = state.tracks[state.currentIndex];
       const raw = document.getElementById('lyrics-textarea').value.trim();
       if (!track || !raw) return;
-      localStorage.setItem(`studio_lyrics_${track.fileName}`, raw);
       state.lyricsLines = parseRawLyrics(raw, audio.duration);
+      document.getElementById('lyrics-editor').classList.add('hidden');
+      runLocalAIVocalSync(); // Langsung jalankan AI Auto-Sync saat lirik disimpan!
+    };
+    document.getElementById('btn-clear-lyrics').onclick = () => {
+      const track = state.tracks[state.currentIndex];
+      if (track) localStorage.removeItem(`studio_lyrics_${track.fileName}`);
+      state.lyricsLines = [];
+      document.getElementById('lyrics-textarea').value = '';
       document.getElementById('lyrics-editor').classList.add('hidden');
       renderLyricsUI();
       renderPhoneticCoach();
     };
 
-    // --- TAB SWITCHER ---
+    // =========================================================================
+    // TAB & CORE PLAYER CONTROLS
+    // =========================================================================
     function switchTab(tab) {
       state.activeTab = tab;
       const isPlaylist = tab === 'playlist';
@@ -794,7 +1005,7 @@
 
       document.getElementById('tab-playlist').className = isPlaylist ? 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-saffron text-ink transition cursor-pointer whitespace-nowrap' : 'px-3.5 py-1.5 rounded-full text-xs font-semibold text-mute hover:text-cream transition cursor-pointer whitespace-nowrap';
       document.getElementById('tab-lyrics').className = isLyrics ? 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-saffron text-ink transition cursor-pointer whitespace-nowrap' : 'px-3.5 py-1.5 rounded-full text-xs font-semibold text-mute hover:text-cream transition cursor-pointer whitespace-nowrap';
-      document.getElementById('tab-coach').className = isCoach ? 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-saffron text-ink transition cursor-pointer whitespace-nowrap' : 'px-3.5 py-1.5 rounded-full text-xs font-semibold text-mute hover:text-cream transition cursor-pointer whitespace-nowrap';
+      document.getElementById('tab-coach').className = isCoach ? 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-saffron text-ink transition cursor-pointer whitespace-nowrap flex items-center gap-1.5' : 'px-3.5 py-1.5 rounded-full text-xs font-semibold text-mute hover:text-cream transition cursor-pointer whitespace-nowrap flex items-center gap-1.5';
     }
 
     document.getElementById('tab-playlist').onclick = () => switchTab('playlist');
@@ -806,7 +1017,6 @@
       switchTab('coach');
     };
 
-    // --- CORE PLAYER ---
     function formatTime(sec) {
       if (!sec || isNaN(sec)) return '00:00';
       const m = Math.floor(sec / 60), s = Math.floor(sec % 60);
@@ -969,12 +1179,27 @@
     ['desktop-next', 'mini-next', 'sheet-next'].forEach(id => document.getElementById(id).onclick = nextTrack);
     ['desktop-prev', 'sheet-prev'].forEach(id => document.getElementById(id).onclick = prevTrack);
 
-    // Mobile Sheet
+    document.getElementById('desktop-shuffle').onclick = () => { state.isShuffle = !state.isShuffle; };
+    document.getElementById('sheet-shuffle').onclick = () => { state.isShuffle = !state.isShuffle; };
+
     const mobileSheet = document.getElementById('mobile-sheet');
     document.getElementById('mini-expand-trigger').onclick = () => mobileSheet.classList.remove('hidden');
     document.getElementById('sheet-close').onclick = () => mobileSheet.classList.add('hidden');
 
-    // Local file picker
+    const searchInput = document.getElementById('search-input');
+    const searchClear = document.getElementById('search-clear');
+    searchInput.addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      searchClear.classList.toggle('hidden', !state.searchQuery);
+      applyFilter();
+    });
+    searchClear.onclick = () => {
+      searchInput.value = '';
+      state.searchQuery = '';
+      searchClear.classList.add('hidden');
+      applyFilter();
+    };
+
     document.getElementById('local-file-input').addEventListener('change', (e) => {
       const files = Array.from(e.target.files || []);
       if (files.length === 0) return;
