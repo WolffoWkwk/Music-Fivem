@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#1a1325" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Studio Player — Simple Manual Sync & Synced Rap Dojo</title>
+  <title>Studio Player — Full Edition</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -171,9 +171,9 @@
         <div>
           <h1 class="text-base sm:text-lg font-bold tracking-tight leading-none flex items-center gap-2">
             Studio Player
-            <span class="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-saffron/15 text-saffron border border-saffron/30">Manual Sync</span>
+            <span class="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-saffron/15 text-saffron border border-saffron/30">GitHub Edition</span>
           </h1>
-          <p class="text-[11px] text-mute mt-1 font-mono">music/ • Precise Manual Offset & Synced Rap Dojo</p>
+          <p class="text-[11px] text-mute mt-1 font-mono">music/ • Manual Sync & Synced Rap Dojo</p>
         </div>
       </div>
 
@@ -279,7 +279,7 @@
       <!-- VIEW 1: PLAYLIST -->
       <div id="view-playlist" class="space-y-2"></div>
 
-      <!-- VIEW 2: GENIUS LYRICS + SIMPLE MANUAL OFFSET CONTROLS -->
+      <!-- VIEW 2: GENIUS LYRICS + MANUAL TIMING OFFSET -->
       <div id="view-lyrics" class="hidden bg-panel/75 backdrop-blur-xl border border-line rounded-3xl p-5 sm:p-7 flex flex-col gap-4 shadow-2xl">
         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-line/70">
           <div class="flex items-center gap-2">
@@ -310,7 +310,7 @@
           <div class="text-center py-12"><p class="text-sm text-mute">Memuat lirik...</p></div>
         </div>
 
-        <!-- SIMPLE MANUAL TIMING OFFSET CONTROLS (+/- ms & Tap-Sync) -->
+        <!-- MANUAL TIMING OFFSET CONTROLS (+/- ms & Tap-Sync) -->
         <div id="lyrics-sync-bar" class="hidden pt-3 border-t border-line/70 flex flex-wrap items-center justify-between gap-2 text-[11px] text-mute">
           <div class="flex items-center gap-1">
             <span>Geser Timing:</span>
@@ -796,7 +796,7 @@
         btn.textContent = '⏹ Matikan Loop';
       } else {
         document.getElementById('loop-status').textContent = 'Nonaktif';
-        btn.className = 'px-3.5 py-1.5 rounded-full bg-ink hover:bg-line border border-line text-xs font-semibold text-saffron cursor-pointer';
+        btn.className = 'px-3.5 py-1.5 rounded-full bg-ink hover:bg-line border border-line font-semibold text-saffron cursor-pointer';
         btn.textContent = '🔁 Loop 5 Detik';
       }
     }
@@ -1025,7 +1025,7 @@
     };
 
     // =========================================================================
-    // PLAYER CONTROLS
+    // PLAYER CONTROLS (Mendukung GitHub Pages & File Lokal)
     // =========================================================================
     function switchTab(tab) {
       state.activeTab = tab;
@@ -1072,15 +1072,20 @@
       try {
         const host = window.location.hostname;
         const pathParts = window.location.pathname.split('/').filter(Boolean);
+        // Mendeteksi otomatis file dari GitHub Pages jika ada folder /music/ di repo
         if (host.endsWith('github.io') && pathParts.length > 0) {
-          const res = await fetch(`https://api.github.com/repos/${host.split('.')[0]}/${pathParts[0]}/contents/music`);
+          const repoName = pathParts[0];
+          const res = await fetch(`https://api.github.com/repos/${host.split('.')[0]}/${repoName}/contents/music`);
           if (res.ok) {
             const items = await res.json();
             loaded = items.filter(f => /\.(mp3|flac|wav|ogg|m4a)$/i.test(f.name)).map((f, i) => parseFileToTrack(f.name, i));
           }
         }
       } catch (e) {}
-      if (loaded.length === 0) loaded = FALLBACK_FILES.map((name, i) => parseFileToTrack(name, i));
+
+      if (loaded.length === 0) {
+        loaded = FALLBACK_FILES.map((name, i) => parseFileToTrack(name, i));
+      }
       state.tracks = loaded;
       applyFilter();
       if (state.tracks.length > 0 && !audio.src) loadTrackAtIndex(0, false);
@@ -1098,7 +1103,7 @@
       document.getElementById('track-count').textContent = state.filteredTracks.length;
       const activeTrack = state.tracks[state.currentIndex];
       if (state.filteredTracks.length === 0) {
-        container.innerHTML = `<div class="text-center py-12 px-4 bg-panel/40 border border-dashed border-line rounded-3xl"><p class="text-sm font-medium text-cream">Tidak ada lagu ditemukan</p></div>`;
+        container.innerHTML = `<div class="text-center py-12 px-4 bg-panel/40 border border-dashed border-line rounded-3xl"><p class="text-sm font-medium text-cream">Tidak ada lagu ditemukan. Silakan klik tombol "Buka Lokal" di atas.</p></div>`;
         return;
       }
       container.innerHTML = state.filteredTracks.map((track, idx) => {
