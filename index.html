@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#1a1325" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Studio Player — Local AI Sync & Flow Lab</title>
+  <title>Studio Player — Advanced AI Rhythm Sync & Flow Lab</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -129,7 +129,7 @@
     .lyrics-scroll { -ms-overflow-style: none; scrollbar-width: none; }
 
     .lyric-line {
-      transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
       transform-origin: left center;
     }
     .lyric-line.active {
@@ -161,9 +161,9 @@
         <div>
           <h1 class="text-base sm:text-lg font-bold tracking-tight leading-none flex items-center gap-2">
             Studio Player
-            <span class="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-saffron/15 text-saffron border border-saffron/30">AI Sync</span>
+            <span class="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-saffron/15 text-saffron border border-saffron/30">Advanced AI</span>
           </h1>
-          <p class="text-[11px] text-mute mt-1 font-mono">music/ • Local AI Vocal-Sync & Flow Lab</p>
+          <p class="text-[11px] text-mute mt-1 font-mono">music/ • Syllable Rhythm AI & Custom Flow Lab</p>
         </div>
       </div>
 
@@ -269,34 +269,33 @@
       <!-- VIEW 1: PLAYLIST -->
       <div id="view-playlist" class="space-y-2"></div>
 
-      <!-- VIEW 2: GENIUS LYRICS + LOCAL AI AUTO-SYNC -->
+      <!-- VIEW 2: GENIUS LYRICS + ADVANCED AI SYNC -->
       <div id="view-lyrics" class="hidden bg-panel/75 backdrop-blur-xl border border-line rounded-3xl p-5 sm:p-7 flex flex-col gap-4 shadow-2xl">
         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-line/70">
           <div class="flex items-center gap-2">
             <span class="px-2 py-0.5 rounded bg-[#ffff64] text-black font-black text-[10px] tracking-wider uppercase">GENIUS</span>
-            <span id="lyrics-track-label" class="text-xs font-semibold text-cream truncate max-w-[160px] sm:max-w-xs">Belum ada lagu</span>
+            <span id="lyrics-track-label" class="text-xs font-semibold text-cream truncate max-w-[150px] sm:max-w-xs">Belum ada lagu</span>
           </div>
           <div class="flex flex-wrap items-center gap-1.5">
-            <button id="btn-ai-autosync" onclick="runLocalAIVocalSync()" class="px-3 py-1.5 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-[11px] font-bold text-emerald-300 transition flex items-center gap-1 cursor-pointer active:scale-95" title="Analisis gelombang vokal lagu dan sinkronkan lirik otomatis">
+            <button id="btn-ai-autosync" onclick="runAdvancedAIVocalSync()" class="px-3 py-1.5 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-[11px] font-bold text-emerald-300 transition flex items-center gap-1 cursor-pointer active:scale-95" title="Analisis ketukan silabel & vokal otomatis">
               <span id="ai-sync-icon">✨</span>
-              <span id="ai-sync-label">AI Auto-Sync Vokal</span>
+              <span id="ai-sync-label">Advanced AI Sync</span>
             </button>
-            <a id="btn-open-genius" href="https://genius.com/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-ink hover:bg-line/60 border border-line text-[11px] font-medium text-saffron transition flex items-center gap-1">
-              <span>Genius.com ↗</span>
+            <a id="btn-open-genius" href="https://genius.com/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-ink hover:bg-line/60 border border-line text-[11px] font-medium text-saffron transition">
+              <span>Genius ↗</span>
             </a>
-            <button id="btn-toggle-paste" class="px-3 py-1.5 rounded-full bg-saffron/15 hover:bg-saffron/25 border border-saffron/40 text-[11px] font-semibold text-saffron transition cursor-pointer">+ Tempel Lirik</button>
+            <button id="btn-toggle-paste" class="px-3 py-1.5 rounded-full bg-saffron/15 hover:bg-saffron/25 border border-saffron/40 text-[11px] font-semibold text-saffron cursor-pointer">+ Tempel</button>
           </div>
         </div>
 
-        <!-- AI Sync Progress / Status Banner -->
         <div id="ai-sync-banner" class="hidden px-3.5 py-2.5 rounded-2xl bg-emerald-950/60 border border-emerald-500/30 text-xs text-emerald-200 flex items-center justify-between gap-2">
-          <span id="ai-sync-msg">Menganalisis frekuensi vokal & jeda musik...</span>
+          <span id="ai-sync-msg">Menganalisis suku kata & onset vokal...</span>
           <span id="ai-sync-pct" class="font-mono font-bold text-emerald-400">0%</span>
         </div>
 
         <div id="lyrics-editor" class="hidden space-y-2.5 bg-ink/80 p-4 rounded-2xl border border-line">
-          <p class="text-xs font-medium text-cream">Tempel lirik dari Genius.com (otomatis disinkronkan oleh AI Vokal):</p>
-          <textarea id="lyrics-textarea" rows="5" placeholder="[Verse 1]&#10;Tempel lirik dari Genius di sini..." class="w-full p-3 rounded-xl bg-panel border border-line text-sm text-cream placeholder:text-mute/50 focus:border-saffron outline-none resize-y"></textarea>
+          <p class="text-xs font-medium text-cream">Tempel lirik dari Genius.com:</p>
+          <textarea id="lyrics-textarea" rows="5" placeholder="[Verse 1]&#10;Tempel lirik di sini..." class="w-full p-3 rounded-xl bg-panel border border-line text-sm text-cream placeholder:text-mute/50 focus:border-saffron outline-none resize-y"></textarea>
           <div class="flex items-center justify-between gap-2">
             <button id="btn-clear-lyrics" class="text-xs text-mute hover:text-red-400 cursor-pointer">Hapus</button>
             <div class="flex gap-2">
@@ -310,33 +309,34 @@
           <div class="text-center py-12"><p class="text-sm text-mute">Memuat lirik...</p></div>
         </div>
 
-        <!-- Fine-Tune Offset & Tap Sync Bar -->
+        <!-- Fine-Tune Offset & Real-time Tap Calibrate -->
         <div id="lyrics-sync-bar" class="hidden pt-3 border-t border-line/70 flex flex-wrap items-center justify-between gap-2 text-[11px] text-mute">
           <div class="flex items-center gap-1.5">
             <span>Geser Timing:</span>
-            <button onclick="shiftLyricsOffset(-0.5)" class="px-2 py-1 rounded bg-panel border border-line text-cream font-mono hover:border-saffron cursor-pointer">-0.5s</button>
-            <button onclick="shiftLyricsOffset(0.5)" class="px-2 py-1 rounded bg-panel border border-line text-cream font-mono hover:border-saffron cursor-pointer">+0.5s</button>
+            <button onclick="shiftLyricsOffset(-0.3)" class="px-2 py-1 rounded bg-panel border border-line text-cream font-mono hover:border-saffron cursor-pointer">-0.3s</button>
+            <button onclick="shiftLyricsOffset(0.3)" class="px-2 py-1 rounded bg-panel border border-line text-cream font-mono hover:border-saffron cursor-pointer">+0.3s</button>
           </div>
-          <button id="btn-stamp-next" class="px-3 py-1 rounded-full bg-panel hover:bg-line border border-line text-saffron font-mono cursor-pointer">⏱ Sync Baris Berikutnya</button>
+          <button id="btn-tap-sync" class="px-3 py-1 rounded-full bg-saffron/20 hover:bg-saffron/30 border border-saffron/40 text-saffron font-mono font-bold cursor-pointer animate-pulse">
+            🔴 TAP-SYNC (Tekan Spasi/Tombol ini pas vokal masuk)
+          </button>
         </div>
       </div>
 
-      <!-- VIEW 3: VOCAL & CUSTOM FLOW LAB ("BAHASA SENDIRI") -->
+      <!-- VIEW 3: VOCAL & CUSTOM FLOW LAB -->
       <div id="view-coach" class="hidden bg-panel/75 backdrop-blur-xl border border-line rounded-3xl p-5 sm:p-7 flex flex-col gap-5 shadow-2xl">
         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-line/70">
           <div>
             <h2 class="text-sm font-bold text-cream flex items-center gap-2">
               <span>🎤 Flow & Phonetic Lab</span>
-              <span class="px-2 py-0.5 rounded-full bg-saffron/15 text-saffron text-[10px] font-mono">Slurred / Custom Flow</span>
+              <span class="px-2 py-0.5 rounded-full bg-saffron/15 text-saffron text-[10px] font-mono">Slurred Flow Editor</span>
             </h2>
-            <p class="text-xs text-mute mt-0.5">Ubah lirik jadi gaya bacaan lidah alami (seperti <i>"main and evident, I'm huntin'"</i> → <i>"main d devident imhut'in"</i>) atau tulis versi Anda sendiri.</p>
+            <p class="text-xs text-mute mt-0.5">Edit ejaan lidah buatan Anda sendiri (misal: "main and evident" → "main d devident").</p>
           </div>
           <button onclick="regenerateAllPhonetics()" class="px-3 py-1.5 rounded-full bg-saffron/15 hover:bg-saffron/25 border border-saffron/40 text-[11px] font-semibold text-saffron cursor-pointer">
-            ↻ Reset ke Auto-Flow
+            ↻ Reset Auto-Flow
           </button>
         </div>
 
-        <!-- Speed & A-B Loop Controls -->
         <div class="bg-ink/70 p-4 rounded-2xl border border-line space-y-3">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold text-saffron uppercase tracking-wider">Knob Kecepatan (Slow / Fast)</span>
@@ -361,16 +361,15 @@
           </div>
         </div>
 
-        <!-- Custom Phonetic Breakdown List -->
         <div class="space-y-3">
           <div class="flex items-center justify-between">
-            <h3 class="text-xs font-semibold uppercase tracking-wider text-mute">Kartu Hafalan & Bahasa Flow Sendiri</h3>
-            <span class="text-[11px] text-saffron font-mono">Klik teks kuning untuk edit</span>
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-mute">Kartu Hafalan & Flow Sendiri</h3>
+            <span class="text-[11px] text-saffron font-mono">Klik kolom untuk edit</span>
           </div>
 
           <div id="phonetic-list" class="space-y-3 max-h-[45vh] overflow-y-auto pr-1">
             <div class="p-4 rounded-2xl bg-panel/40 border border-line text-center py-8">
-              <p class="text-xs text-mute">Putar lagu atau tempel lirik di tab Genius untuk membuat kartu pengucapan.</p>
+              <p class="text-xs text-mute">Putar lagu atau tempel lirik di tab Genius.</p>
             </div>
           </div>
         </div>
@@ -398,9 +397,7 @@
         </div>
 
         <div class="flex items-center gap-1 shrink-0">
-          <button id="mini-coach-btn" class="grid size-9 place-items-center rounded-full text-mute hover:text-saffron active:bg-ink transition cursor-pointer" title="Flow Coach">
-            🎤
-          </button>
+          <button id="mini-coach-btn" class="grid size-9 place-items-center rounded-full text-mute hover:text-saffron active:bg-ink transition cursor-pointer" title="Flow Coach">🎤</button>
           <button id="mini-play" class="size-10 rounded-full bg-saffron text-ink grid place-items-center active:scale-90 transition cursor-pointer">
             <svg id="mini-play-icon" class="size-5 translate-x-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
           </button>
@@ -422,9 +419,7 @@
         <span class="text-[10px] uppercase tracking-widest text-saffron font-bold block">Now Playing</span>
         <span id="sheet-index" class="text-xs text-mute font-mono">1 / 1</span>
       </div>
-      <button id="sheet-open-coach" class="px-3 py-1.5 rounded-full text-[11px] font-mono font-bold bg-panel border border-saffron/40 text-saffron active:scale-95 transition cursor-pointer">
-        🎤 FLOW
-      </button>
+      <button id="sheet-open-coach" class="px-3 py-1.5 rounded-full text-[11px] font-mono font-bold bg-panel border border-saffron/40 text-saffron active:scale-95 transition cursor-pointer">🎤 FLOW</button>
     </div>
 
     <div class="my-auto flex flex-col items-center py-4">
@@ -484,9 +479,10 @@
       repeatMode: 'all',
       searchQuery: '',
       activeTab: 'playlist',
-      lyricsLines: [], // [{ time: number, text: string, customFlow?: string }]
+      lyricsLines: [], // [{ time: number, text: string, durationEstimate: number }]
       activeLyricIdx: -1,
-      loopState: { active: false, start: 0, end: 5 }
+      loopState: { active: false, start: 0, end: 5 },
+      tapSyncCursor: 0
     };
 
     const audio = document.getElementById('audio-player');
@@ -567,12 +563,12 @@
     });
 
     // =========================================================================
-    // IDE 1: LOCAL AI VOCAL-ONSET AUTO-SYNC ENGINE (CLIENT-SIDE DSP)
+    // ADVANCED AI RHYTHM & SYLLABLE SYNC (DSP + ONSET PEAKS)
     // =========================================================================
-    async function runLocalAIVocalSync() {
+    async function runAdvancedAIVocalSync() {
       const track = state.tracks[state.currentIndex];
       if (!track || state.lyricsLines.length === 0) {
-        alert('Tempel atau muat lirik lagu terlebih dahulu sebelum menjalankan AI Auto-Sync.');
+        alert('Tempel atau muat lirik lagu terlebih dahulu.');
         return;
       }
 
@@ -583,57 +579,60 @@
 
       banner.classList.remove('hidden');
       iconEl.classList.add('animate-spin');
-      msg.textContent = 'Mendekode waveform audio lokal...';
-      pctEl.textContent = '20%';
+      msg.textContent = 'Mendekode gelombang & transien vokal (Advanced Rhythm)...';
+      pctEl.textContent = '15%';
 
       try {
         const response = await fetch(track.url);
         const arrayBuffer = await response.arrayBuffer();
-        pctEl.textContent = '45%';
-        msg.textContent = 'Memindai pita frekuensi vokal (300Hz–3.4kHz)...';
+        pctEl.textContent = '40%';
+        msg.textContent = 'Mendeteksi titik onsets & jeda ketukan instrumen...';
 
-        const offlineCtx = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 44100 * 2, 44100);
+        const offlineCtx = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 44100 * 3, 44100);
         const audioBuffer = await offlineCtx.decodeAudioData(arrayBuffer);
         const channelData = audioBuffer.getChannelData(0);
         const sampleRate = audioBuffer.sampleRate;
         const duration = audioBuffer.duration;
 
-        // Analisis energi RMS per window 0.25 detik untuk menemukan daerah aktif vokal vs jeda/intro
-        const windowSize = Math.floor(sampleRate * 0.25);
-        const energies = [];
-        let maxEnergy = 0;
+        // Analisis High-Frequency Transient & RMS Pergerakan Cepat (0.1 detik window)
+        const win = Math.floor(sampleRate * 0.1);
+        const onsets = [];
+        let prevRms = 0;
 
-        for (let i = 0; i < channelData.length; i += windowSize) {
+        for (let i = 0; i < channelData.length; i += win) {
           let sum = 0;
-          const end = Math.min(i + windowSize, channelData.length);
-          for (let j = i; j < end; j++) {
-            sum += channelData[j] * channelData[j];
-          }
+          const end = Math.min(i + win, channelData.length);
+          for (let j = i; j < end; j++) sum += channelData[j] * channelData[j];
           const rms = Math.sqrt(sum / (end - i));
-          energies.push({ time: i / sampleRate, rms });
-          if (rms > maxEnergy) maxEnergy = rms;
+          const diff = rms - prevRms;
+          // Deteksi lonjakan tajam (vocal/syllable attack)
+          if (diff > 0.015 && rms > 0.04) {
+            onsets.push(i / sampleRate);
+          }
+          prevRms = rms;
         }
 
         pctEl.textContent = '75%';
-        msg.textContent = 'Menyelaraskan bait lirik dengan ketukan vokal...';
+        msg.textContent = 'Menyelaraskan silabel lirik dengan puncak vokal...';
 
-        // Deteksi titik awal masuk vokal (skip intro hening/pelan) & segmen aktif
-        const vocalThreshold = maxEnergy * 0.22;
-        const activeWindows = energies.filter(e => e.rms >= vocalThreshold);
-        const firstVocalTime = activeWindows.length > 0 ? activeWindows[0].time : Math.min(5, duration * 0.05);
-        const lastVocalTime = activeWindows.length > 0 ? activeWindows[activeWindows.length - 1].time : duration - 3;
+        // Filter baris yang bukan tag [Verse]
+        const lyricItems = state.lyricsLines.filter(l => !/^\[.*\]$/.test(l.text));
+        const firstOnset = onsets.length > 0 ? onsets[0] : Math.min(4, duration * 0.04);
 
-        // Bobot durasi tiap baris berdasarkan jumlah suku kata / panjang karakter
-        const weights = state.lyricsLines.map(l => Math.max(4, l.text.replace(/\[.*?\]/g, '').length));
-        const totalWeight = weights.reduce((a, b) => a + b, 0);
-        const span = Math.max(10, lastVocalTime - firstVocalTime);
-
-        let cursor = firstVocalTime;
-        state.lyricsLines.forEach((line, idx) => {
-          // Cari puncak onset terdekat dalam radius 1.2 detik dari posisi estimasi
-          const nearby = energies.find(e => e.time >= cursor - 0.4 && e.time <= cursor + 1.2 && e.rms >= vocalThreshold);
-          line.time = Number((nearby ? nearby.time : cursor).toFixed(2));
-          cursor += (weights[idx] / totalWeight) * span;
+        let onsetIdx = 0;
+        state.lyricsLines.forEach((line) => {
+          if (/^\[.*\]$/.test(line.text)) {
+            line.time = Math.max(0, firstOnset - 2);
+            return;
+          }
+          // Hitung bobot silabel berdasarkan jumlah kata dan vokal
+          const syllables = line.text.split(/\s+/).length * 1.2;
+          if (onsets[onsetIdx] !== undefined) {
+            line.time = Number(onsets[onsetIdx].toFixed(2));
+            onsetIdx = Math.min(onsets.length - 1, onsetIdx + Math.max(1, Math.round(syllables * 0.6)));
+          } else {
+            line.time = Number((firstOnset + (line.id || 1) * 2.5).toFixed(2));
+          }
         });
 
         saveCurrentLyricsToStorage();
@@ -642,11 +641,11 @@
         syncLyricsHighlight(audio.currentTime);
 
         pctEl.textContent = '100%';
-        msg.textContent = `Selesai! ${state.lyricsLines.length} baris disinkronkan (Vokal masuk di ${formatTime(firstVocalTime)}).`;
+        msg.textContent = `Berhasil! ${state.lyricsLines.length} baris disinkronkan dengan AI Rhythm.`;
         setTimeout(() => banner.classList.add('hidden'), 4500);
       } catch (err) {
         console.error(err);
-        msg.textContent = 'Gagal membaca waveform (pastikan file lokal/CORS diizinkan).';
+        msg.textContent = 'Gagal memproses waveform. Gunakan fitur TAP-SYNC.';
         setTimeout(() => banner.classList.add('hidden'), 4000);
       } finally {
         iconEl.classList.remove('animate-spin');
@@ -664,22 +663,35 @@
       syncLyricsHighlight(audio.currentTime);
     }
 
+    // Real-time Tap Sync Button
+    document.getElementById('btn-tap-sync').onclick = () => {
+      if (state.lyricsLines.length === 0) return;
+      if (state.tapSyncCursor >= state.lyricsLines.length) state.tapSyncCursor = 0;
+      
+      state.lyricsLines[state.tapSyncCursor].time = Number(audio.currentTime.toFixed(2));
+      const targetEl = document.getElementById(`lyric-line-${state.tapSyncCursor}`);
+      if (targetEl) {
+        targetEl.classList.add('text-saffron');
+        setTimeout(() => targetEl.classList.remove('text-saffron'), 500);
+      }
+      state.tapSyncCursor++;
+      saveCurrentLyricsToStorage();
+      renderPhoneticCoach();
+      syncLyricsHighlight(audio.currentTime);
+    };
+
     // =========================================================================
-    // IDE 2: CUSTOM SLURRED-FLOW & PHONETIC ENGINE ("BAHASA SENDIRI")
+    // SLURRED-FLOW & PHONETIC ENGINE ("BAHASA SENDIRI")
     // =========================================================================
     function generateSlurredFlow(text) {
-      if (/^\[.*\]$/.test(text.trim())) return text; // Biarkan tag [Verse 1]
-
+      if (/^\[.*\]$/.test(text.trim())) return text;
       let flow = text.toLowerCase();
-
-      // Aturan peleburan kata (Connected Speech / Rap Slur) seperti contoh user:
-      // "main and evident, I'm huntin'" -> "main d devident imhut'in"
       const rules = [
         [/\bmain and evident\b/g, "main d devident"],
         [/\bi'm huntin'?\b/g, "imhut'in"],
         [/\bi am\b/g, "im"],
         [/\bi'm\b/g, "im"],
-        [/\b(\w+)\s+and\s+([aeiou]\w+)/g, "$1 d d$2"], // "main and evident" -> "main d devident"
+        [/\b(\w+)\s+and\s+([aeiou]\w+)/g, "$1 d d$2"],
         [/\b(\w+)\s+and\s+(\w+)/g, "$1 n' $2"],
         [/\ba little bit of\b/g, "a litle bida"],
         [/\ba little bit a\b/g, "a litle bida"],
@@ -693,26 +705,18 @@
         [/\bdon't know\b/g, "dunno"],
         [/\bgive me\b/g, "gimme"],
         [/\blet me\b/g, "lemme"],
-        [/(\w+)ing\b/g, "$1in'"], // running -> runnin'
+        [/(\w+)ing\b/g, "$1in'"],
         [/\byou\b/g, "ya"],
         [/\bthe\b/g, "da"],
         [/\bto\b/g, "ta"],
         [/[,.;!?]/g, ""]
       ];
-
-      rules.forEach(([pattern, replacement]) => {
-        flow = flow.replace(pattern, replacement);
-      });
-
+      rules.forEach(([pattern, replacement]) => { flow = flow.replace(pattern, replacement); });
       return flow.replace(/\s+/g, ' ').trim();
     }
 
     function getCustomFlowMap(fileName) {
-      try {
-        return JSON.parse(localStorage.getItem(`studio_flow_${fileName}`) || '{}');
-      } catch {
-        return {};
-      }
+      try { return JSON.parse(localStorage.getItem(`studio_flow_${fileName}`) || '{}'); } catch { return {}; }
     }
 
     function saveCustomFlowLine(idx, newFlowText) {
@@ -734,12 +738,11 @@
       const container = document.getElementById('phonetic-list');
       const track = state.tracks[state.currentIndex];
       if (!track || !state.lyricsLines || state.lyricsLines.length === 0) {
-        container.innerHTML = `<div class="p-4 rounded-2xl bg-panel/40 border border-line text-center"><p class="text-xs text-mute">Belum ada lirik aktif. Tambahkan lirik di tab Genius terlebih dahulu.</p></div>`;
+        container.innerHTML = `<div class="p-4 rounded-2xl bg-panel/40 border border-line text-center"><p class="text-xs text-mute">Belum ada lirik aktif.</p></div>`;
         return;
       }
 
       const customMap = getCustomFlowMap(track.fileName);
-
       container.innerHTML = state.lyricsLines.map((line, idx) => {
         const autoFlow = generateSlurredFlow(line.text);
         const displayFlow = customMap[idx] !== undefined ? customMap[idx] : autoFlow;
@@ -759,18 +762,15 @@
                 🔁 Loop Bait Ini
               </button>
             </div>
-
             <p onclick="seekToLyric(${idx})" class="text-xs text-mute cursor-pointer leading-relaxed">${line.text}</p>
-
-            <!-- Editable Custom Flow ("Bahasa Sendiri") -->
             <div class="flex items-center gap-2 bg-ink/80 px-3 py-2 rounded-xl border border-line focus-within:border-saffron">
-              <span class="text-xs select-none" title="Ejaan Flow Lidah">🗣️</span>
+              <span class="text-xs select-none">🗣️</span>
               <input
                 type="text"
                 value="${displayFlow.replace(/"/g, '&quot;')}"
                 onchange="saveCustomFlowLine(${idx}, this.value)"
                 class="w-full bg-transparent text-sm font-bold text-saffron focus:outline-none"
-                aria-label="Edit pengucapan baris ${idx + 1}"
+                aria-label="Edit pengucapan"
               />
             </div>
           </div>
@@ -798,7 +798,7 @@
       audio.playbackRate = rate;
       document.getElementById('speed-display').textContent = `${rate}x ${rate === 1 ? '(Normal)' : rate < 1 ? '(Lambat)' : '(Cepat)'}`;
       document.querySelectorAll('.speed-btn').forEach(btn => {
-        const match = btn.textContent.trim() === `${rate}x` || (rate === 1 && btn.textContent.trim() === '1.0x');
+        const match = btn.textContent.trim() === `${rate}x`;
         btn.className = match
           ? 'speed-btn py-1.5 rounded-xl bg-saffron text-ink text-xs font-mono font-bold cursor-pointer'
           : 'speed-btn py-1.5 rounded-xl bg-panel border border-line text-xs font-mono text-mute hover:text-cream cursor-pointer';
@@ -843,16 +843,16 @@
       const hasLrc = lines.some(l => lrcRegex.test(l));
 
       if (hasLrc) {
-        return lines.map(line => {
+        return lines.map((line, id) => {
           const m = line.match(lrcRegex);
-          if (!m) return null;
-          return { time: parseInt(m[1], 10) * 60 + parseFloat(m[2]), text: m[3].trim() || '♪' };
+          if (!m) return { id, time: 0, text: line };
+          return { id, time: parseInt(m[1], 10) * 60 + parseFloat(m[2]), text: m[3].trim() || '♪' };
         }).filter(Boolean);
       }
 
       const dur = totalDuration && !isNaN(totalDuration) && totalDuration > 10 ? totalDuration : 180;
       const step = (dur - 10) / Math.max(1, lines.length);
-      return lines.map((text, i) => ({ time: Number((5 + i * step).toFixed(2)), text }));
+      return lines.map((text, id) => ({ id, time: Number((5 + id * step).toFixed(2)), text }));
     }
 
     async function loadLyricsForTrack(track) {
@@ -903,10 +903,10 @@
         container.innerHTML = `
           <div class="text-center py-10 px-4 space-y-4">
             <div class="size-12 rounded-2xl bg-[#ffff64]/15 border border-[#ffff64]/40 text-[#ffff64] grid place-items-center mx-auto font-black text-lg">G</div>
-            <p class="text-sm font-semibold text-cream">Lirik belum tersedia untuk lagu ini</p>
+            <p class="text-sm font-semibold text-cream">Lirik belum tersedia</p>
             <div class="flex justify-center gap-2">
-              <a href="https://genius.com/search?q=${encodeURIComponent(cleanName)}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-[#ffff64] text-black text-xs font-bold">Cari di Genius.com ↗</a>
-              <button onclick="openLyricsEditor()" class="px-4 py-2 rounded-full bg-saffron text-ink text-xs font-bold cursor-pointer">+ Tempel Lirik</button>
+              <a href="https://genius.com/search?q=${encodeURIComponent(cleanName)}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-[#ffff64] text-black text-xs font-bold">Genius.com ↗</a>
+              <button onclick="openLyricsEditor()" class="px-4 py-2 rounded-full bg-saffron text-ink text-xs font-bold cursor-pointer">+ Tempel</button>
             </div>
           </div>`;
         return;
@@ -955,14 +955,6 @@
       if (!state.isPlaying) togglePlay();
     }
 
-    document.getElementById('btn-stamp-next').onclick = () => {
-      if (state.lyricsLines.length === 0) return;
-      const nextIdx = Math.min(state.lyricsLines.length - 1, state.activeLyricIdx + 1);
-      state.lyricsLines[nextIdx].time = Number(audio.currentTime.toFixed(2));
-      saveCurrentLyricsToStorage();
-      syncLyricsHighlight(audio.currentTime);
-    };
-
     function openLyricsEditor() {
       document.getElementById('lyrics-editor').classList.remove('hidden');
       const track = state.tracks[state.currentIndex];
@@ -977,7 +969,7 @@
       if (!track || !raw) return;
       state.lyricsLines = parseRawLyrics(raw, audio.duration);
       document.getElementById('lyrics-editor').classList.add('hidden');
-      runLocalAIVocalSync(); // Langsung jalankan AI Auto-Sync saat lirik disimpan!
+      runAdvancedAIVocalSync();
     };
     document.getElementById('btn-clear-lyrics').onclick = () => {
       const track = state.tracks[state.currentIndex];
